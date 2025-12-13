@@ -19,6 +19,7 @@ class Coin:
         if self.rect.colliderect(self.collector.rect):
             self.game.state_machine.current_state.score += self.value
             self.destroy()
+            self.game.state_machine.current_state.enemy_spawn_time -= self.game.delta * self.game.state_machine.current_state.score
     
     def update(self):
         self.handle_collisions()

@@ -66,9 +66,9 @@ class GameActive:
             ])
             self.enemies.add(enemy)
             self.all_sprites.add(enemy)
-        self.enemy_spawn_time -= self.game.delta * self.score
-        if self.enemy_spawn_time >= 0:
-            self.enemy_spawn_time = 0
+        if self.enemy_spawn_time <= 0.1:
+            self.enemy_spawn_time = 0.1
+        print(self.enemy_spawn_time)
     
     def handle_events(self, event):
         for item in self.all_sprites.items:
@@ -87,7 +87,7 @@ class GameActive:
 
     def cleanup(self):
         self.all_sprites.empty()
-        # pygame.mixer.stop()
+        pygame.mixer.stop()
         if round(self.score) > self.high_score:
             with open("high_score.txt", "w") as f:
                 f.write(str(round(self.score)))
@@ -111,9 +111,9 @@ class GameActive:
 
     
     def run(self):
-        self.handle_spawn_enemies()
         self.camera.update()
         self.all_sprites.render()
         self.all_sprites.update()
+        self.handle_spawn_enemies()
         self.render_hud()
         
