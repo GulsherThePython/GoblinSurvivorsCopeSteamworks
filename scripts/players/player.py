@@ -91,3 +91,6 @@ class Player:
         self.handle_movement()
         self.health_bar.health = self.health
         self.handle_animations()
+        if not self.hand in self.game.state_machine.current_state.all_sprites.items:
+            self.game.state_machine.current_state.all_sprites.add(self.hand)
+

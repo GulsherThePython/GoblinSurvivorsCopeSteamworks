@@ -1,14 +1,15 @@
 import pygame
-from scripts.player import Player, join
+from scripts.players.ice_wizard import IceWizard
 from scripts.group import Group
 from scripts.camera import Camera
 from scripts.world import World
 from scripts.enemies.melee_enemy import MeleeEnemy
 from scripts.enemies.ranged_enemy import RangedEnemy
 from scripts.utills import resize_sprite
-from scripts.hand import Hand
+from scripts.hands.hand import Hand
 from random import choice
 from scripts.settings import *
+from os.path import join
 
 class GameActive:
     def __init__(self, game):
@@ -32,9 +33,8 @@ class GameActive:
 
         self.world = World(self.game, join("assets", "tilemaps", "world.tmx"), self)
 
-        self.player = Player(self.game, self.player_pos[0], self.player_pos[1])
+        self.player = IceWizard(self.game, self.player_pos[0], self.player_pos[1])
         self.rock = self.world.rock
-        self.hand = Hand(self.game, self.player)
 
         self.camera = Camera(self.game, self.player)
 
@@ -48,7 +48,6 @@ class GameActive:
         self.all_sprites.add(self.enemies)
         self.all_sprites.add(self.projectiles)
         self.all_sprites.add(self.coins)
-        self.all_sprites.add(self.hand)
 
         self.background_music = pygame.mixer.Sound(join("assets", "main_music.mp3"))
         self.background_music.set_volume(0.5)
@@ -100,7 +99,7 @@ class GameActive:
         self.high_score_surface = self.font.render(str(self.high_score), 0, (10, 10, 10))
         self.high_score_rect = self.score_surface.get_rect(center=(WINDOW_WIDTH - 100, 100))
 
-        self.hand_damage = self.hand.damage
+        self.hand_damage = self.player.hand.damage
         self.hand_damage_surface = resize_sprite(self.font.render(f"Damage: {round(self.hand_damage)}", 0, (self.hand_damage + 10, 10, 10)), 0.5)
         self.game.screen.blit(self.hand_damage_surface, self.hand_damage_surface.get_rect(center=(WINDOW_WIDTH // 2, 50)))
         
