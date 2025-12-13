@@ -1,4 +1,4 @@
-from scripts.game import Game
+from scripts.game import Game, asyncio
 
 if __name__ == "__main__":
-    Game("debug").run()
+    asyncio.run(Game("").run())

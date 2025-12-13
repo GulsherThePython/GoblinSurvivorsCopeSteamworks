@@ -2,7 +2,7 @@ import pygame
 from sys import exit
 from scripts.sm import StateMachine
 from scripts.settings import *
-
+import asyncio
 pygame.init()
 
 class Game:
@@ -15,7 +15,7 @@ class Game:
         self.state_machine = StateMachine(self)
 
     
-    def run(self):
+    async def run(self):
         while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -28,4 +28,5 @@ class Game:
             self.state_machine.run()
 
             pygame.display.update()
+            await asyncio.sleep(0)
 

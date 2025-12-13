@@ -12,6 +12,8 @@ from scripts.settings import *
 
 class GameActive:
     def __init__(self, game):
+        pygame.init()
+        pygame.mixer.init()
         self.game = game
         self.all_sprites = Group(self.game)
 
@@ -85,7 +87,7 @@ class GameActive:
 
     def cleanup(self):
         self.all_sprites.empty()
-        pygame.mixer.stop()
+        # pygame.mixer.stop()
         if round(self.score) > self.high_score:
             with open("high_score.txt", "w") as f:
                 f.write(str(round(self.score)))
