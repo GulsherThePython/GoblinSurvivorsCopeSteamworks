@@ -3,10 +3,9 @@ from os.path import join
 from math import atan2, pi
 from scripts.settings import *
 from scripts.utills import resize_sprite
-from scripts.fireball import Fireball
 
 class Hand:
-    def __init__(self, game, owner):
+    def __init__(self, game, owner, projectile):
         self.game = game
 
         self.direction = pygame.Vector2()
@@ -29,11 +28,13 @@ class Hand:
 
         self.line_length = 6000
 
+        self.projectile = projectile
+
         
 
     def handle_shooting(self):
         if self.is_shooting:
-            fireball = Fireball(self.game, join("assets", "fireball.png"), self.rect.centerx, self.rect.centery, self.direction, 5, 2, round(self.damage))
+            fireball = self.projectile(self.game, join("assets", "fireball.png"), self.rect.centerx, self.rect.centery, self.direction, 5, 2, round(self.damage))
             self.game.state_machine.current_state.all_sprites.add(fireball)
             self.game.state_machine.current_state.projectiles.add(fireball)
             self.is_shooting = False

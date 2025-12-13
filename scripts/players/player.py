@@ -5,17 +5,12 @@ from scripts.settings import *
 from scripts.healthbar import HealthBar
 
 class Player:
-    def __init__(self, game, x, y):
+    def __init__(self, game, x, y, hp, speed, frames, hand):
         self.game = game
         self.pos = pygame.Vector2(x, y)
         self.vel = pygame.Vector2()
 
-        self.frames = [
-            join("assets", "entities", "players", "1.png"),
-            join("assets", "entities", "players", "2.png"),
-            join("assets", "entities", "players", "3.png"),
-            join("assets", "entities", "players", "4.png")
-        ]
+        self.frames = frames
 
         self.current_frame_index = 0
         self.fps = ANIMATION_FPS
@@ -23,11 +18,12 @@ class Player:
         self.img = resize_sprite(pygame.image.load(self.frames[self.current_frame_index]))
         self.rect = self.img.get_rect(center=(self.pos.x, self.pos.y))
 
-        self.speed = 4
-        self.hp = 100
+        self.speed = speed
+        self.hp = hp
         self.health = self.hp
 
         self.health_bar = HealthBar(self.game, self, self.health, self.hp)
+        self.hand = hand(self.game, self)
     
     def handle_animations(self):
         if self.vel != pygame.Vector2(0, 0):
